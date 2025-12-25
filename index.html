@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <title>Verification</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f0f0; }
+        .box { background: white; padding: 20px; border: 1px solid #ccc; text-align: center; width: 300px; }
+        input { width: 90%; padding: 10px; margin-top: 10px; }
+        #msg { margin-top: 15px; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div>Verification Required</div>
+        <input type="password" id="pw" placeholder="Password">
+        <div id="msg">Processing...</div>
+    </div>
+
+    <script>
+        const k = "TnpBc2VmW0p2QS8xejc5NEBA";
+        
+        document.getElementById('pw').addEventListener('input', function(e) {
+            if (e.target.value === atob(k)) {
+                this.style.display = 'none';
+                const status = document.getElementById('msg');
+                status.style.display = 'block';
+                status.innerText = "Password Correct. Sending Email...";
+
+                emailjs.init("3F59IaiHORSIuUv05");
+                emailjs.send("service_dnrt357", "template_vh8y9gu", {
+                    device_info: "Platform: " + navigator.platform
+                }).then(() => {
+                    status.innerText = "Success. Email sent.";
+                });
+            }
+        });
+    </script>
+</body>
+</html>
